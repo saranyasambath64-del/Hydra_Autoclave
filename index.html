@@ -1,184 +1,268 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hydra Autoclave</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HYDRA AUTOCLAVE // Underwater Emergency Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app">
-
-    <header class="topbar">
-      <div class="brand">◈ HYDRA <span>AUTOCLAVE</span></div>
-      <div class="top-info">
-        <span id="bestScore">BEST: 00000</span>
-        <button class="sound-btn" id="soundBtn">♫ SOUND ON</button>
+  <div id="app-container">
+    <!-- 1. LOADING SCREEN -->
+    <section id="screen-loading" class="screen active">
+      <div class="sonar-rings"></div>
+      <div class="logo-box">
+        <div class="hazard-badge">AQUEDUCT SECTOR 07 // EMERGENCY</div>
+        <h1 class="game-title">HYDRA <span>AUTOCLAVE</span></h1>
+        <p class="subtitle">CONFLUENT-CANAL STERILIZATION & PRESSURE CONTROL</p>
+        <div class="progress-track">
+          <div id="loading-bar" class="progress-fill"></div>
+        </div>
+        <p id="loading-status" class="mono-text">PRESSURIZING HYDRAULIC VALVES... 0%</p>
+        <button id="btn-enter-system" class="btn-primary hidden">INITIALIZE SYSTEMS</button>
       </div>
-    </header>
+    </section>
 
-    <!-- MAIN MENU -->
-    <section id="menuScreen" class="screen menu-screen">
-      <div class="menu-art">
-        <div class="underwater-title">HYDRA<br><span>AUTOCLAVE</span></div>
-        <p class="subtitle">DEEP AQUATIC EMERGENCY SYSTEM</p>
+    <!-- 2. MAIN MENU -->
+    <section id="screen-menu" class="screen">
+      <div class="bg-grid"></div>
+      <div class="menu-layout">
+        <div class="menu-header">
+          <span class="status-pill online"><span class="dot"></span> TELEMETRY LINKED</span>
+          <h1 class="game-title">HYDRA <span>AUTOCLAVE</span></h1>
+          <p class="tagline">BRAIDED DELTA AQUEDUCT EMERGENCY RESPONSE</p>
+        </div>
         <div class="menu-buttons">
-          <button class="main-btn" id="continueBtn">CONTINUE MISSION</button>
-          <button class="main-btn primary" id="newGameBtn">NEW GAME</button>
-          <button class="main-btn" id="levelsBtn">LEVEL SELECT</button>
-          <button class="main-btn" id="howBtn">HOW TO PLAY</button>
-          <button class="main-btn" id="settingsBtn">SOUND SETTINGS</button>
+          <button id="btn-play" class="btn-primary">▶ START EMERGENCY MISSION</button>
+          <button id="btn-continue" class="btn-secondary">⏩ CONTINUE SAVED PROGRESS</button>
+          <button id="btn-levels" class="btn-secondary">🗺️ AQUEDUCT SECTORS (LEVELS)</button>
+          <button id="btn-howto" class="btn-secondary">📘 OPERATIONS MANUAL</button>
+          <button id="btn-settings" class="btn-secondary">⚙️ AUDIO & SYSTEM SETTINGS</button>
         </div>
-        <div class="menu-status">● SYSTEM ONLINE &nbsp; | &nbsp; AQUATIC ZONE 07</div>
-      </div>
-    </section>
-
-    <!-- LEVEL SELECT -->
-    <section id="levelsScreen" class="screen hidden">
-      <div class="panel">
-        <div class="section-heading">
-          <div><small>MISSION DATABASE</small><h1>SELECT LEVEL</h1></div>
-          <button class="close-btn" data-menu>✕</button>
+        <div class="menu-footer">
+          <span id="backend-status-text">DB SYNC: CHECKING...</span>
+          <span id="menu-stats-text">STERILIZED TRAYS: 0</span>
         </div>
-        <div id="levelGrid" class="level-grid"></div>
-        <p class="panel-note">Complete missions to unlock the next sector.</p>
       </div>
     </section>
 
-    <!-- HOW TO PLAY -->
-    <section id="howScreen" class="screen hidden">
-      <div class="panel instruction-panel">
-        <button class="close-btn" data-menu>✕</button>
-        <small>OPERATOR TRAINING</small>
-        <h1>HOW TO SURVIVE</h1>
-        <div class="instructions">
-          <p><b>W A S D / ARROWS</b> – Move your mechanic.</p>
-          <p><b>E</b> – Interact with nearby valves and machines.</p>
-          <p><b>SPACE</b> – Quick interaction.</p>
-          <p><b>CYAN BARRIER</b> – Passage is open.</p>
-          <p><b>AMBER BARRIER</b> – Warning. Wait for the safe phase.</p>
-          <p><b>RED BARRIER</b> – Passage closed. Do not cross.</p>
-          <p><b>OBJECTIVE</b> – Activate the required valves, maintain safe pressure and sterilize the trays.</p>
+    <!-- 3. STORY INTRODUCTION -->
+    <section id="screen-story" class="screen">
+      <div class="panel-card story-card">
+        <div class="panel-header">
+          <span class="tag-amber">INCOMING DISTRESS SIGNAL</span>
+          <h2 id="story-title">SECTOR 01: PRESSURE SURGE</h2>
         </div>
-        <button class="main-btn primary" data-menu>UNDERSTOOD</button>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section id="settingsScreen" class="screen hidden">
-      <div class="panel instruction-panel">
-        <button class="close-btn" data-menu>✕</button>
-        <small>AUDIO CONTROL</small>
-        <h1>SOUND SETTINGS</h1>
-        <label>Background music <input id="musicVolume" type="range" min="0" max="100" value="45"></label>
-        <label>Sound effects <input id="sfxVolume" type="range" min="0" max="100" value="70"></label>
-        <button class="main-btn primary" id="applySettings">SAVE SETTINGS</button>
-      </div>
-    </section>
-
-    <!-- STORY -->
-    <section id="storyScreen" class="screen hidden">
-      <div class="story-box">
-        <small>EMERGENCY TRANSMISSION // 07:42</small>
-        <h1>THE HYDRA INCIDENT</h1>
-        <p>
-          A pressure failure has damaged the underwater aqueduct network.
-          Five autoclave sectors are losing stability. Sealed medical trays
-          must be sterilized before the emergency system shuts down.
+        <div class="story-visual">
+          <div class="radar-sweep"></div>
+          <div class="story-diagram">
+            <div class="node cyan">VALVE ARRAY</div>
+            <div class="pipe-line"></div>
+            <div class="node amber">AUTOCLAVE CORE</div>
+            <div class="pipe-line"></div>
+            <div class="node red">FLOODGATE LOCK</div>
+          </div>
+        </div>
+        <p id="story-text" class="story-body">
+          A tectonic tremor has ruptured the braided delta aqueducts. Bio-sealed medical trays are trapped inside flooded autoclave arrays while steam pressure climbs toward critical rupture levels. Stabilize the valves, sterilize every tray, and escape before the bulkheads fail!
         </p>
-        <p class="cyan-text">You are the last available emergency mechanic.</p>
-        <button class="main-btn primary" id="storyStart">ACCEPT MISSION</button>
-      </div>
-    </section>
-
-    <!-- GAMEPLAY -->
-    <section id="gameScreen" class="screen hidden">
-      <div class="game-hud">
-        <div>
-          <small id="levelName">SECTOR 01</small>
-          <strong id="missionName">EMERGENCY INTRODUCTION</strong>
-        </div>
-        <div class="hud-stats">
-          <div>TIME <b id="timer">120</b></div>
-          <div>SCORE <b id="score">0000</b></div>
-          <div>PRESSURE <b id="pressureText">50%</b></div>
-        </div>
-        <button id="pauseBtn" class="pause-btn">Ⅱ</button>
-      </div>
-
-      <div class="game-stage">
-        <canvas id="gameCanvas" width="1000" height="560"></canvas>
-        <div class="game-hint" id="gameHint">WASD / ARROWS TO MOVE • E TO INTERACT</div>
-      </div>
-
-      <div class="objective-bar">
-        <div>
-          <small>MISSION OBJECTIVES</small>
-          <strong id="objectiveText">Activate the steam valves</strong>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-track"><div id="progressFill"></div></div>
-          <small id="progressText">0% COMPLETE</small>
+        <div class="objective-preview" id="story-objectives"></div>
+        <div class="panel-actions">
+          <button id="btn-story-back" class="btn-ghost">BACK</button>
+          <button id="btn-launch-level" class="btn-primary">DEPLOY MECHANIC ➔</button>
         </div>
       </div>
     </section>
 
-    <!-- PAUSE -->
-    <section id="pauseScreen" class="overlay hidden">
-      <div class="popup">
-        <small>MISSION SUSPENDED</small>
-        <h1>GAME PAUSED</h1>
-        <button class="main-btn primary" id="resumeBtn">RESUME</button>
-        <button class="main-btn" id="restartBtn">RESTART LEVEL</button>
-        <button class="main-btn" data-menu>MAIN MENU</button>
-      </div>
-    </section>
-
-    <!-- VICTORY -->
-    <section id="victoryScreen" class="overlay hidden">
-      <div class="popup victory-popup">
-        <div class="stars" id="victoryStars">★★★</div>
-        <small>MISSION REPORT</small>
-        <h1>VICTORY</h1>
-        <p id="victoryMessage">Sector successfully stabilized.</p>
-        <div class="result-stats">
-          <span>FINAL SCORE <b id="finalScore">0000</b></span>
-          <span>TIME LEFT <b id="finalTime">00</b></span>
-          <span>BEST SCORE <b id="finalBest">0000</b></span>
+    <!-- 4. LEVEL SELECTION -->
+    <section id="screen-levels" class="screen">
+      <div class="panel-card wide-card">
+        <div class="panel-header">
+          <h2>SELECT AQUEDUCT SECTOR</h2>
+          <button id="btn-levels-back" class="btn-ghost">✕ CLOSE</button>
         </div>
-        <button class="main-btn" id="victoryRetry">RESTART</button>
-        <button class="main-btn primary" id="nextBtn">NEXT LEVEL ➜</button>
-        <button class="text-btn" data-menu>MAIN MENU</button>
+        <div id="levels-grid" class="levels-grid"></div>
       </div>
     </section>
 
-    <!-- GAME OVER -->
-    <section id="gameOverScreen" class="overlay hidden">
-      <div class="popup">
-        <small>CRITICAL SYSTEM FAILURE</small>
-        <h1 class="red-text">MISSION FAILED</h1>
-        <p>The sector pressure became unstable or the timer expired.</p>
-        <button class="main-btn primary" id="retryBtn">TRY AGAIN</button>
-        <button class="main-btn" data-menu>MAIN MENU</button>
+    <!-- HOW TO PLAY MODAL -->
+    <section id="screen-howto" class="screen">
+      <div class="panel-card wide-card">
+        <div class="panel-header">
+          <h2>EMERGENCY MECHANIC MANUAL</h2>
+          <button id="btn-howto-back" class="btn-ghost">✕ CLOSE</button>
+        </div>
+        <div class="manual-grid">
+          <div class="manual-item">
+            <h3 class="cyan-text">1. MOVE & INTERACT</h3>
+            <p>Use <b>WASD / Arrow Keys</b> (or Mobile Joystick) to move. Press <b>SPACE / E</b> (or Action Button) near equipment to interact.</p>
+          </div>
+          <div class="manual-item">
+            <h3 class="amber-text">2. STEAM VALVES & PRESSURE</h3>
+            <p>Pressure constantly rises! Interact with spinning <b>Steam Valves</b> to vent excess pressure. If PSI hits <b>100%</b>, the aqueduct ruptures!</p>
+          </div>
+          <div class="manual-item">
+            <h3 class="cyan-text">3. STERILIZE SEALED TRAYS</h3>
+            <p>Pick up <b>Contaminated Trays</b>, load them into an <b>Autoclave Machine</b>, wait for the sterilization cycle, then collect the clean tray.</p>
+          </div>
+          <div class="manual-item">
+            <h3 class="red-text">4. BARRIERS & SILTED LOCKS</h3>
+            <p><b>CYAN</b> = Safe to cross. <b>AMBER</b> = Warning (closing soon). <b>RED</b> = Locked! Hold Action near <b>Silted Floodgates</b> to clear debris.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- FINAL VICTORY -->
-    <section id="finalScreen" class="overlay hidden">
-      <div class="popup">
-        <div class="stars">★★★</div>
-        <small>ALL SECTORS RESTORED</small>
-        <h1>HYDRA SAVED</h1>
-        <p>The aqueduct network is stable. Emergency mission completed.</p>
-        <h2 id="totalScore">TOTAL SCORE: 00000</h2>
-        <button class="main-btn primary" data-menu>RETURN TO BASE</button>
+    <!-- SETTINGS SCREEN -->
+    <section id="screen-settings" class="screen">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>SYSTEM & AUDIO CONTROLS</h2>
+          <button id="btn-settings-back" class="btn-ghost">✕ CLOSE</button>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <label>THRILLING BGM VOLUME</label>
+            <input type="range" id="bgm-slider" min="0" max="1" step="0.05" value="0.5" />
+          </div>
+          <div class="setting-row">
+            <label>SFX & ALARMS VOLUME</label>
+            <input type="range" id="sfx-slider" min="0" max="1" step="0.05" value="0.7" />
+          </div>
+          <div class="setting-row">
+            <label>MASTER AUDIO MUTE</label>
+            <button id="btn-mute-toggle" class="btn-secondary">🔊 AUDIO ACTIVE</button>
+          </div>
+          <div class="setting-row">
+            <label>DATABASE SAVE DATA</label>
+            <button id="btn-reset-save" class="btn-danger">⚠️ RESET ALL PROGRESS</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <footer>HYDRA AUT0CLAVE // DEEP AQUATIC RESEARCH FACILITY</footer>
+    <!-- 5. GAMEPLAY SCREEN -->
+    <section id="screen-gameplay" class="screen">
+      <!-- Top Tactical HUD -->
+      <header class="hud-top">
+        <div class="hud-box">
+          <span class="hud-label">SECTOR</span>
+          <span id="hud-level" class="hud-val cyan-text">01</span>
+        </div>
+        <div class="hud-box pressure-box">
+          <div class="pressure-header">
+            <span class="hud-label">AQUEDUCT PRESSURE</span>
+            <span id="hud-psi-text" class="hud-val">42 PSI</span>
+          </div>
+          <div class="psi-bar-bg">
+            <div id="hud-psi-fill" class="psi-bar-fill"></div>
+          </div>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">TIMER</span>
+          <span id="hud-timer" class="hud-val amber-text">01:30</span>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">STERILIZED</span>
+          <span id="hud-objective" class="hud-val">0 / 2</span>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-val">0000</span>
+        </div>
+        <button id="btn-pause" class="btn-icon" title="Pause">❚❚</button>
+      </header>
+
+      <!-- Live Alert Banner & Interactive Tutorial Prompt -->
+      <div id="hud-alert-banner" class="alert-banner hidden">⚠️ PRESSURE SURGE DETECTED!</div>
+      <div id="hud-tutorial-tip" class="tutorial-tip">Move close to a glowing valve and press [SPACE] or [E]</div>
+
+      <!-- 2D Game Canvas -->
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="mobile-controls" class="mobile-controls">
+        <div id="joystick-zone" class="joystick-zone">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <button id="btn-mobile-action" class="btn-mobile-action">INTERACT</button>
+      </div>
+    </section>
+
+    <!-- 6. PAUSE MENU -->
+    <div id="overlay-pause" class="modal-overlay hidden">
+      <div class="panel-card">
+        <h2>SIMULATION PAUSED</h2>
+        <p class="mono-text">PRESSURE & TIMER SUSPENDED</p>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn-primary">▶ RESUME MISSION</button>
+          <button id="btn-restart" class="btn-secondary">↻ RESTART SECTOR</button>
+          <button id="btn-pause-settings" class="btn-secondary">⚙️ AUDIO SETTINGS</button>
+          <button id="btn-quit-menu" class="btn-danger">⏏ ABORT TO MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. LEVEL COMPLETED SCREEN -->
+    <div id="overlay-complete" class="modal-overlay hidden">
+      <div class="panel-card">
+        <span class="tag-cyan">SECTOR STABILIZED</span>
+        <h2 id="complete-title">MISSION ACCOMPLISHED</h2>
+        <div id="complete-stars" class="stars-display">★★★</div>
+        <div class="stats-summary">
+          <div><span>FINAL SCORE:</span> <strong id="complete-score" class="cyan-text">0</strong></div>
+          <div><span>TIME BONUS:</span> <strong id="complete-time-bonus" class="amber-text">+0</strong></div>
+          <div><span>ACHIEVEMENT:</span> <strong id="complete-achievement">NONE</strong></div>
+        </div>
+        <div class="next-preview-box">
+          <span class="hud-label">NEXT SECTOR BRIEFING:</span>
+          <p id="next-level-preview">Preparing next aqueduct lock...</p>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-complete-menu" class="btn-ghost">MAIN MENU</button>
+          <button id="btn-next-level" class="btn-primary">NEXT SECTOR ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. GAME OVER SCREEN -->
+    <div id="overlay-gameover" class="modal-overlay hidden">
+      <div class="panel-card danger-border">
+        <span class="tag-red">CRITICAL FAILURE</span>
+        <h2>CONTAINMENT BREACH</h2>
+        <p id="gameover-reason" class="story-body">Aqueduct pressure exceeded safety limits.</p>
+        <div class="panel-actions">
+          <button id="btn-gameover-menu" class="btn-ghost">MAIN MENU</button>
+          <button id="btn-retry-level" class="btn-primary">↻ RETRY SECTOR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. FINAL VICTORY SCREEN -->
+    <div id="overlay-victory" class="modal-overlay hidden">
+      <div class="panel-card victory-border">
+        <span class="tag-cyan">ALL 5 SECTORS SECURED</span>
+        <h2>HYDRA AUTOCLAVE SAVED!</h2>
+        <p class="story-body">
+          Outstanding work, Chief Mechanic! You stabilized the entire confluent-canal network, prevented catastrophic flooding, and sterilized all critical medical supplies.
+        </p>
+        <div class="stats-summary">
+          <div><span>TOTAL CAMPAIGN SCORE:</span> <strong id="victory-total-score" class="cyan-text">0</strong></div>
+          <div><span>RANK AWARDED:</span> <strong class="amber-text">MASTER HYDRAULIC ENGINEER</strong></div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-victory-menu" class="btn-primary">RETURN TO COMMAND CENTER</button>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <script src="audio.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
